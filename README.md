@@ -1,5 +1,7 @@
 # NewsMirror | Multi-Source News Intelligence Platform
+## 🌐 Live Demo
 
+**[Visit NewsMirror](https://newsmirror-production.up.railway.app/)**
 \<p align="center">
 &#x20; \<strong>Same Story. Different Headlines. Different Perspectives.\</strong>
 \</p>
