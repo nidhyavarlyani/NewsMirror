@@ -10,7 +10,7 @@ const parser=new Parser({
 });
 const TfIdf=natural.TfIdf;
 const app=express();
-const PORT=3000;
+const PORT=process.env.PORT || 3000;
 
 app.use(cors());
 
@@ -296,8 +296,19 @@ function createStoryGroups(news){
 
     return groups;
 }
-app.get("/",function(req,res){
-    res.send("Welcome to NewsMirror Backend!");
+// Serve the NewsMirror frontend
+app.get("/", function(req, res) {
+    res.sendFile(__dirname + "/index.html");
+});
+
+// Serve frontend CSS
+app.get("/style.css", function(req, res) {
+    res.sendFile(__dirname + "/style.css");
+});
+
+// Serve frontend JavaScript
+app.get("/script.js", function(req, res) {
+    res.sendFile(__dirname + "/script.js");
 });
 
 app.get("/news",async function(req,res){

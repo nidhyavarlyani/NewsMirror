@@ -429,7 +429,11 @@ function displaySidebar() {
     displayCoveragePulse();
 }
 function loadNews() {
-    fetch("http://localhost:3000/news")
+    fetch(
+    window.location.port === "5500"
+        ? "http://localhost:3000/news"
+        : "/news"
+)
         .then(function(response) {
             if (!response.ok) {
                 throw new Error("Unable to fetch news");
